@@ -13,7 +13,7 @@ Site estático, sem etapa de build. Tudo que vai ao ar está em `public/`:
   WhatsApp. Abre em `/consultoria`.
 - `vercel.json`: diz à Vercel que não há build e que a pasta publicada é `public/`.
 
-A versão anterior, em Next.js, está guardada na tag `portfolio-next-antigo`.
+A versão anterior, em Next.js, está guardada no ramo `portfolio-next-antigo`.
 
 ## Rodando local
 ```bash
