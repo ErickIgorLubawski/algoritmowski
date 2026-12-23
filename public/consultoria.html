@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Consultoria de IA do Erick</title>
+<meta name="claude:search" content="Página de consultoria de inteligência artificial para pequenas empresas e autônomos, em português. A pessoa responde um diagnóstico de cinco perguntas, vê num painel em que ponto está (A, B ou C) e manda o resultado pelo WhatsApp. Mostra a jornada em três passos, os formatos de trabalho, casos e perguntas frequentes. Visual escuro com foto no quadro branco e trilho vermelho, amarelo e verde. Landing page, funil, quiz de diagnóstico.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Erick Lubawski, @algoritmowski. Consultoria de IA: do improviso ao controle, em três passos.">
+<meta property="og:title" content="Sua empresa com IA, do ponto A ao ponto C">
+<meta property="og:description" content="Descubra em 1 minuto em que ponto você está e qual é o próximo passo.">
+<meta name="theme-color" content="#100e0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd400' d='M16 2 29 9 16 16 3 9z'/%3E%3Cpath fill='%2312b244' d='M3 10.5 15.3 17v13L3 23z'/%3E%3Cpath fill='%23e0142c' d='M29 10.5 16.7 17v13L29 23z'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fontes/archivo-exp-900.woff2">
+<style>
+@font-face{font-family:"Archivo Exp";src:url(fontes/archivo-exp-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Archivo;src:url(fontes/archivo-texto.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:dark;--carvao:#100e0d;--placa:#1e1a18;--placa2:#2a2523;--linha:#3b3633;--claro:#f4f5f5;--tinta:#141210;--suave:#d3cecb;--verm:#e0142c;--vinho:#8d1226;--amar:#ffd400;--verde:#22c55e;--m:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--carvao);color:#fff;font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}a{color:inherit}p{text-wrap:pretty}
+h1,h2{font:900 clamp(33px,9.6vw,52px)/1.02 "Archivo Exp","Arial Black",sans-serif;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(30px,8.2vw,46px)}
+.vol{text-shadow:1px 1px var(--vinho),2px 2px var(--vinho),3px 3px var(--vinho),4px 4px #6b0c1c,5px 9px 20px rgb(0 0 0/.6)}
+h3{font:800 21px/1.25 Archivo,sans-serif;letter-spacing:-.01em}
+.dentro{max-width:1240px;margin:0 auto;padding:0 var(--m)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:10px;background:var(--verde);color:#04160b;font:700 17px/1.2 Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 4px 0 #11793a;transition:transform .15s}
+.bt:active{transform:translateY(3px);box-shadow:0 1px 0 #11793a}
+.bt.vazado{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+@media(hover:hover){.bt:hover{transform:translateY(-2px)}}
+:focus-visible{outline:3px solid var(--amar);outline-offset:3px}
+section{padding:clamp(64px,9vw,120px) 0}
+.intro{margin-top:14px;font-size:18px;color:var(--suave);max-width:34em}
+
+/* topo */
+.topo{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:10px var(--m);transition:background .25s}
+.topo.cheio{background:rgb(16 14 13/.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.marca{font:800 20px/1 Archivo,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.topo nav{display:none;gap:24px}.topo nav a{text-decoration:none;font-weight:500;padding:12px 0}.topo nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.topo .bt{min-height:44px;padding:0 16px;font-size:16px;box-shadow:none}
+@media(min-width:860px){.topo nav{display:flex}}
+
+/* abertura */
+#inicio{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:88px 0 clamp(36px,7svh,80px);overflow:hidden}
+#inicio picture,#inicio img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+#inicio .veu{position:absolute;inset:0;background:linear-gradient(to top,var(--carvao) 0,rgb(16 14 13/.94) 45%,rgb(16 14 13/.8) 62%,rgb(16 14 13/.35) 82%,rgb(16 14 13/.55) 100%)}
+#inicio .dentro{position:relative;width:100%}
+#inicio h1 span{display:block}
+#inicio .eu{margin-top:18px;font-size:19px;font-weight:500;max-width:30em;text-shadow:0 1px 3px rgb(0 0 0/.8)}
+#inicio .eu b{color:var(--amar)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.abc{display:flex;gap:8px;margin-top:22px;font-weight:700;font-size:15px;align-items:center;flex-wrap:wrap}
+.abc i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;color:var(--t,#100e0d);font-weight:800;background:var(--c)}
+.abc span{color:var(--suave)}
+@media(min-width:900px){
+ #inicio{align-items:center;padding:88px 0 40px}
+ #inicio .veu{background:linear-gradient(to right,var(--carvao) 0,rgb(16 14 13/.9) 34%,rgb(16 14 13/.35) 58%,transparent 76%),linear-gradient(to bottom,rgb(16 14 13/.6),transparent 16%)}
+ #inicio img{object-position:70% 40%}
+ #inicio .lado{max-width:min(48vw,640px)}
+ h1{font-size:clamp(48px,4.8vw,72px)}h2{font-size:clamp(38px,3.6vw,54px)}
+}
+
+/* diagnóstico */
+#diagnostico{background:var(--carvao);border-top:1px solid var(--linha)}
+.painel{display:grid;gap:22px;margin-top:clamp(26px,4vw,44px)}
+@media(min-width:900px){.painel{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start;gap:32px}.resultado{position:sticky;top:84px}}
+fieldset{border:0;margin:0;padding:18px 0;border-top:1px solid var(--linha)}
+legend{float:left;width:100%;padding:0;font:800 19px/1.3 Archivo,sans-serif;margin-bottom:12px}
+legend small{display:block;font-weight:500;font-size:15px;color:var(--suave);margin-top:2px}
+.ops{clear:both;display:grid;gap:8px}
+@media(min-width:620px){.ops{grid-template-columns:repeat(3,minmax(0,1fr))}.ops.quatro{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ops label{position:relative;display:flex;align-items:center;min-height:52px;padding:10px 14px 10px 44px;border-radius:11px;background:var(--placa);cursor:pointer;line-height:1.3;font-size:16px;transition:background .15s,color .15s}
+.ops label::before{content:"";position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:5px;box-shadow:inset 0 0 0 2px #6d6561}
+.ops input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;font-size:16px}
+.ops label.marcado{background:#fff;color:var(--tinta)}
+.ops label.marcado::before{box-shadow:inset 0 0 0 5px var(--tinta)}
+.ops label:focus-within{outline:3px solid var(--amar);outline-offset:2px}
+.resultado{background:var(--placa);border-radius:18px;padding:22px;box-shadow:0 18px 40px -24px #000}
+.resultado .cab{display:flex;align-items:center;gap:16px}
+.letra{flex:none;display:grid;place-items:center;width:76px;height:76px;border-radius:16px;background:var(--placa2);font:900 44px/1 "Archivo Exp",sans-serif;color:#7d7470;transition:background .3s,color .3s}
+.resultado .cab p{font-size:15px;color:var(--suave)}
+.resultado .cab h3{font-size:22px;margin-top:2px}
+.regua{position:relative;margin:22px 0 6px;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--verm),var(--amar) 50%,var(--verde))}
+.regua i{position:absolute;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:7px;background:#fff;box-shadow:0 0 0 4px var(--carvao);left:0;transition:left .5s cubic-bezier(.3,1.2,.5,1);opacity:.25}
+.regua.ok i{opacity:1}
+.marcos{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--suave)}
+.passos{margin-top:18px;display:grid;gap:10px}
+.passos li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:16px}
+.passos li::before{content:"";width:12px;height:12px;margin:7px 0 0 6px;border-radius:4px;background:var(--c,var(--verde))}
+.formato{margin-top:18px;padding-top:16px;border-top:1px solid var(--linha);font-size:16px}
+.formato b{color:var(--amar)}
+.resultado .bt{width:100%;margin-top:18px;min-height:58px;font-size:18px}
+.resultado .bt:not([href]){background:#3a3431;color:#a39a95;box-shadow:none;pointer-events:none}
+.resultado small{display:block;margin-top:10px;text-align:center;font-size:14px;color:var(--suave)}
+
+/* jornada */
+#jornada{background:var(--claro);color:var(--tinta)}
+#jornada .intro{color:#4b5150}
+#jornada h2{text-shadow:1px 1px var(--verm),2px 2px var(--verm),3px 3px var(--verm)}
+.trilha{position:relative;margin-top:clamp(34px,5vw,60px);padding-left:62px;display:grid;gap:clamp(46px,7vh,80px)}
+.trilho{position:absolute;left:20px;top:6px;bottom:6px;width:6px;border-radius:3px;background:#d5dbdd;overflow:hidden}
+.trilho i{position:absolute;inset:0;transform-origin:top;transform:scaleY(var(--p,0));background:linear-gradient(var(--verm),var(--amar) 50%,var(--verde))}
+.ponto{position:relative;opacity:.7;transform:translateX(16px);transition:opacity .45s,transform .45s}
+.ponto.aceso{opacity:1;transform:none}
+.ponto>b{position:absolute;left:-62px;top:-4px;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 3px #bcc5c8;font:900 24px/1 "Archivo Exp",sans-serif;transition:background .3s,box-shadow .3s}
+.ponto.aceso>b{background:var(--c);box-shadow:inset 0 -5px 0 rgb(0 0 0/.18)}
+.ponto .quando{font-weight:800;font-size:15px;color:var(--vinho)}
+.ponto h3{font-size:clamp(24px,5.4vw,32px);letter-spacing:-.02em;line-height:1.12;margin-top:2px}
+.ponto>p{margin-top:8px;max-width:38em;color:#3d4241}
+.cartoes{display:grid;gap:10px;margin-top:16px}
+@media(min-width:760px){.cartoes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cartao{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 1px 0 #d5dbdd,0 14px 30px -20px rgb(20 18 16/.4)}
+.cartao h4{margin:0 0 6px;font:800 16px/1.3 Archivo,sans-serif;color:#59605f}
+.cartao ul{display:grid;gap:4px}.cartao li{padding-left:16px;position:relative}.cartao li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--c)}
+@media(min-width:900px){.trilha{padding-left:110px}.trilho{left:38px}.ponto>b{left:-110px;width:62px;height:62px;font-size:32px;top:-8px}}
+
+/* formatos */
+#formatos{background:var(--carvao)}
+.formas{display:grid;gap:12px;margin-top:clamp(26px,4vw,44px)}
+@media(min-width:620px){.formas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.formas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.forma{background:var(--placa);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.forma .rota{display:flex;gap:6px}.forma .rota i{font-style:normal;font-weight:800;font-size:14px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--t,#100e0d);background:var(--c)}
+.forma .rota i.off{background:var(--placa2);color:#a39a95}
+.forma p{color:var(--suave);font-size:16px}
+.forma .dur{margin-top:auto;padding-top:10px;font-weight:700;font-size:15px}
+.forma.destaque{background:#fff;color:var(--tinta)}.forma.destaque p{color:#4b5150}
+.obs{margin-top:16px;color:var(--suave);font-size:16px}
+
+/* casos */
+#casos{background:var(--placa)}
+.casos{display:grid;gap:12px;margin-top:clamp(26px,4vw,44px)}
+@media(min-width:760px){.casos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.caso{background:var(--carvao);border-radius:16px;padding:20px}
+.caso small{font-weight:700;color:var(--amar);font-size:14px}
+.caso h3{margin-top:4px}
+.caso .antes{margin-top:8px;color:#a39a95}.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.caso .antes span:not(.oculto){text-decoration:line-through;text-decoration-color:var(--verm);text-decoration-thickness:2px}
+.caso .depois{margin-top:4px;color:var(--suave)}
+
+/* perguntas */
+#perguntas{background:var(--carvao)}
+.faq{margin-top:28px;max-width:820px}
+.faq details{border-top:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font:800 18px/1.3 Archivo,sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;color:var(--amar);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 18px;color:var(--suave);max-width:40em}
+
+/* contato */
+#contato{background:radial-gradient(70% 50% at 70% 30%,#2b2725,transparent 72%),var(--carvao);border-top:1px solid var(--linha)}
+#contato .fim{display:grid;gap:26px}
+@media(min-width:900px){#contato .fim{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}}
+.conversa{background:var(--placa);border-radius:18px;padding:20px}
+.conversa p{background:#d9fdd3;color:#111b21;border-radius:14px 14px 3px 14px;padding:13px 16px;margin-left:auto;width:fit-content;max-width:36em;font-size:16px}
+.conversa .bt{width:100%;margin-top:16px;min-height:58px;font-size:18px}
+.conversa small{display:block;text-align:center;margin-top:12px;font-size:15px;color:var(--suave)}
+.rodape{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:clamp(50px,6vw,90px);padding-top:16px;border-top:1px solid var(--linha);color:var(--suave)}
+.rodape a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px}
+
+.barra{position:fixed;left:var(--m);right:var(--m);bottom:14px;z-index:15;display:none;min-height:56px;border-radius:12px;border:0;background:#fff;color:var(--tinta);font:800 17px/1.2 Archivo,sans-serif;cursor:pointer;box-shadow:0 10px 30px -8px #000}
+.barra.ver{display:block}@media(min-width:900px){.barra.ver{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.ponto{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio">algoritmowski</a>
+  <nav aria-label="Seções"><a href="index.html">Portfólio</a><a href="#diagnostico">Diagnóstico</a><a href="#jornada">A jornada</a><a href="#formatos">Formatos</a><a href="#casos">Casos</a></nav>
+  <a class="bt zap" data-msg="Oi, Erick! Vi sua página de consultoria de IA e quero conversar." href="https://wa.me/5541999353739" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main>
+<section id="inicio">
+  <picture>
+    <source media="(min-width:700px)" srcset="img/erick-quadro-g.webp">
+    <img src="img/erick-quadro-p.webp" alt="Erick escrevendo um plano no quadro branco do escritório" fetchpriority="high">
+  </picture>
+  <div class="veu"></div>
+  <div class="dentro"><div class="lado">
+    <h1 class="vol"><span>Sua empresa com IA,</span> <span>do ponto A ao ponto C.</span></h1>
+    <p class="eu">Sou o <b>Erick Lubawski</b>. Eu organizo o planejamento da sua empresa com IA: primeiro a casa, depois a produção, por fim o controle.</p>
+    <div class="acoes">
+      <a class="bt" href="#diagnostico">Descobrir meu ponto</a>
+      <a class="bt vazado zap" data-msg="Oi, Erick! Vi sua página de consultoria de IA e quero conversar." href="https://wa.me/5541999353739" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+    <p class="abc"><i style="--c:var(--verm);--t:#fff">A</i><span>improviso</span><i style="--c:var(--amar)">B</i><span>produção</span><i style="--c:var(--verde)">C</i><span>controle</span></p>
+  </div></div>
+</section>
+
+<section id="diagnostico">
+  <div class="dentro">
+    <h2 class="vol">Em que ponto você está?</h2>
+    <p class="intro">Cinco perguntas, um minuto. O painel mostra o seu ponto e o próximo passo, e você me manda o resultado se quiser.</p>
+    <div class="painel">
+      <form id="quiz">
+        <fieldset><legend>Como você usa IA hoje?</legend><div class="ops">
+          <label><input type="radio" name="q1" id="q1-0" value="0">Quase nunca</label>
+          <label><input type="radio" name="q1" id="q1-1" value="1">No improviso, de vez em quando</label>
+          <label><input type="radio" name="q1" id="q1-2" value="2">Todo dia, com rotina</label>
+        </div></fieldset>
+        <fieldset><legend>E as tarefas que se repetem?<small>E-mail, planilha, proposta, relatório, conteúdo.</small></legend><div class="ops">
+          <label><input type="radio" name="q2" id="q2-0" value="0">Faço tudo na mão</label>
+          <label><input type="radio" name="q2" id="q2-1" value="1">Uso IA em algumas</label>
+          <label><input type="radio" name="q2" id="q2-2" value="2">Já rodam quase sozinhas</label>
+        </div></fieldset>
+        <fieldset><legend>Onde mora o planejamento da empresa?<small>Metas, caixa, agenda e rotina.</small></legend><div class="ops">
+          <label><input type="radio" name="q3" id="q3-0" value="0">Na minha cabeça</label>
+          <label><input type="radio" name="q3" id="q3-1" value="1">Em planilhas soltas</label>
+          <label><input type="radio" name="q3" id="q3-2" value="2">Num painel atualizado</label>
+        </div></fieldset>
+        <fieldset><legend>Quem usa IA no seu negócio?</legend><div class="ops">
+          <label><input type="radio" name="q4" id="q4-0" value="0">Ninguém, ou só eu</label>
+          <label><input type="radio" name="q4" id="q4-1" value="1">Algumas pessoas, cada uma do seu jeito</label>
+          <label><input type="radio" name="q4" id="q4-2" value="2">O time, com as mesmas regras</label>
+        </div></fieldset>
+        <fieldset><legend>Você sabe o que a IA faz e quanto ela custa?</legend><div class="ops">
+          <label><input type="radio" name="q5" id="q5-0" value="0">Não faço ideia</label>
+          <label><input type="radio" name="q5" id="q5-1" value="1">Mais ou menos</label>
+          <label><input type="radio" name="q5" id="q5-2" value="2">Sim, tenho registro</label>
+        </div></fieldset>
+        <fieldset><legend>Quanto tempo por semana vai em tarefa repetida?<small>Opcional. Entra na mensagem para mim.</small></legend><div class="ops quatro">
+          <label><input type="radio" name="h" id="h-0" value="até 2 horas">Até 2h</label>
+          <label><input type="radio" name="h" id="h-1" value="de 2 a 5 horas">2 a 5h</label>
+          <label><input type="radio" name="h" id="h-2" value="de 5 a 10 horas">5 a 10h</label>
+          <label><input type="radio" name="h" id="h-3" value="mais de 10 horas">Mais de 10h</label>
+        </div></fieldset>
+      </form>
+
+      <section class="resultado" id="resultado" aria-label="Seu resultado" aria-live="polite">
+        <div class="cab"><div class="letra" id="letra">?</div><div><p id="conta">0 de 5 respondidas</p><h3 id="titulo">Responda para ver o seu ponto</h3></div></div>
+        <div class="regua" id="regua"><i id="pino"></i></div>
+        <div class="marcos"><span>A</span><span>B</span><span>C</span></div>
+        <ul class="passos" id="passos"></ul>
+        <p class="formato" id="formato" hidden></p>
+        <a class="bt" id="mandar" target="_blank" rel="noopener" aria-disabled="true">Mandar meu resultado</a>
+        <small>A mensagem sai pronta no seu WhatsApp. Nada fica salvo aqui.</small>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section id="jornada">
+  <div class="dentro">
+    <h2>A jornada, passo a passo</h2>
+    <p class="intro">Cada ponto termina com algo que você usa no dia seguinte. Dá para parar no B e já ganhar tempo toda semana.</p>
+    <div class="trilha" id="trilha">
+      <div class="trilho"><i id="cheio"></i></div>
+      <article class="ponto" style="--c:var(--verm)"><b>A</b>
+        <p class="quando">Diagnóstico e encontro 1</p><h3>Arrumar a casa</h3>
+        <p>Hoje a IA entra no improviso e o plano mora na cabeça. Aqui a gente coloca tudo no quadro e escolhe por onde começar.</p>
+        <div class="cartoes">
+          <div class="cartao"><h4>O que a gente faz</h4><ul><li>Mapa das tarefas que se repetem</li><li>Qual IA usar para quê</li><li>O que nunca colar numa IA</li></ul></div>
+          <div class="cartao"><h4>O que você leva</h4><ul><li>Mapa da sua empresa com IA</li><li>Guia com 10 prompts do seu trabalho</li></ul></div>
+        </div>
+      </article>
+      <article class="ponto" style="--c:var(--amar)"><b>B</b>
+        <p class="quando">Encontros 2 e 3</p><h3>Produzir com IA</h3>
+        <p>A IA passa a trabalhar nas suas tarefas reais, com o contexto da sua empresa, ligada ao e-mail, à agenda e às planilhas.</p>
+        <div class="cartoes">
+          <div class="cartao"><h4>O que a gente faz</h4><ul><li>2 ou 3 tarefas de ponta a ponta</li><li>Um projeto da IA com o seu contexto</li><li>Modelos prontos para e-mail, planilha e proposta</li></ul></div>
+          <div class="cartao"><h4>O que você leva</h4><ul><li>Fluxos prontos, com o antes e o depois do tempo gasto</li></ul></div>
+        </div>
+      </article>
+      <article class="ponto" style="--c:var(--verde)"><b>C</b>
+        <p class="quando">Encontros 4 a 6</p><h3>Planejar e controlar</h3>
+        <p>A IA ganha regras, limites e registro, e o planejamento da empresa vira um painel que ela ajuda a manter em dia.</p>
+        <div class="cartoes">
+          <div class="cartao"><h4>O que a gente faz</h4><ul><li>Um agente fazendo uma tarefa sozinho</li><li>As regras da IA (o seu mini harness): ferramentas, limites e gasto</li><li>Um painel com metas, caixa e rotina</li></ul></div>
+          <div class="cartao"><h4>O que você leva</h4><ul><li>Registro do que a IA fez e quanto custou</li><li>Um plano para os próximos 30 dias</li></ul></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="formatos">
+  <div class="dentro">
+    <h2 class="vol">Escolha o tamanho do passo</h2>
+    <p class="intro">Encontros online, um a um, um por semana. Você compartilha a tela e faz junto comigo.</p>
+    <div class="formas">
+      <div class="forma"><div class="rota"><i style="--c:var(--amar)">?</i></div><h3>Avulso</h3><p>Um problema específico, resolvido junto numa chamada.</p><span class="dur">1 encontro de 1h</span></div>
+      <div class="forma"><div class="rota"><i style="--c:var(--verm);--t:#fff">A</i><i style="--c:var(--amar)">B</i><i class="off">C</i></div><h3>Essencial</h3><p>Do improviso à produção. Para quem quer ganhar tempo já.</p><span class="dur">3 encontros de 1h30</span></div>
+      <div class="forma destaque"><div class="rota"><i style="--c:var(--verm);--t:#fff">A</i><i style="--c:var(--amar)">B</i><i style="--c:var(--verde)">C</i></div><h3>Completo</h3><p>A jornada inteira, com as regras da IA e o painel de planejamento.</p><span class="dur">6 encontros de 1h30</span></div>
+      <div class="forma"><div class="rota"><i style="--c:var(--verde)">C</i><i style="--c:var(--verde)">+</i></div><h3>Equipe ou empresa</h3><p>O Completo adaptado para o time, com as mesmas regras para todo mundo.</p><span class="dur">Sob proposta</span></div>
+    </div>
+    <p class="obs">Os valores eu passo no diagnóstico gratuito de 20 minutos, depois de entender o seu caso.</p>
+  </div>
+</section>
+
+<section id="casos">
+  <div class="dentro">
+    <h2 class="vol">Eu testo em mim antes</h2>
+    <p class="intro">O que eu ensino é o que eu coloco para rodar no meu trabalho e no meu próprio negócio.</p>
+    <div class="casos">
+      <article class="caso"><small>Meu próprio negócio</small><h3>Planejamento num painel</h3><p class="antes"><span class="oculto">Antes: </span><span>Metas, contas e agenda espalhadas</span></p><p class="depois"><span class="oculto">Depois: </span>Finanças, rotina, tarefas e o plano da empresa num painel só, que eu abro no celular e a IA me ajuda a manter.</p></article>
+      <article class="caso"><small>GeraPartner, analista de sistemas</small><h3>Compras sem digitar duas vezes</h3><p class="antes"><span class="oculto">Antes: </span><span>Pedido digitado à mão em cada plataforma</span></p><p class="depois"><span class="oculto">Depois: </span>O pedido aprovado entra sozinho no sistema, sem contratar mais uma pessoa só para as aprovações.</p></article>
+      <article class="caso"><small>GeraPartner, analista de sistemas</small><h3>Pedidos liberados sozinhos</h3><p class="antes"><span class="oculto">Antes: </span><span>Alguém conferindo pedido por pedido</span></p><p class="depois"><span class="oculto">Depois: </span>Tem tudo em estoque? O fluxo libera na hora. A economia equivale a meio período de trabalho de uma pessoa.</p></article>
+      <article class="caso"><small>UmFlow, meu app</small><h3>Agentes que eu uso todo dia</h3><p class="antes"><span class="oculto">Antes: </span><span>Gastos, ideias e divulgação feitos no braço</span></p><p class="depois"><span class="oculto">Depois: </span>Um agente organiza os meus gastos, outro cuida das ideias e dos números do Instagram, outro planeja a divulgação.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="dentro">
+    <h2 class="vol">Antes de chamar</h2>
+    <div class="faq">
+      <details><summary>Preciso saber programar?</summary><p>Não. A gente trabalha nas ferramentas que você já usa. Código só entra se você quiser chegar no nível dos agentes.</p></details>
+      <details><summary>Qual IA eu vou usar?</summary><p>A que fizer sentido para você: ChatGPT, Claude ou Gemini. O plano gratuito serve para começar. Para as regras da IA do ponto C, um plano pago ou crédito de API.</p></details>
+      <details><summary>Serve para empresa pequena ou para quem trabalha sozinho?</summary><p>É feito justamente para quem não tem um time de TI para montar e manter a IA funcionando.</p></details>
+      <details><summary>E entre um encontro e outro?</summary><p>Cada encontro termina com uma tarefa prática. As dúvidas você me manda por mensagem e eu respondo em até 1 dia útil.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="dentro">
+    <div class="fim">
+      <div><h2 class="vol">Bora sair do ponto A?</h2><p class="intro">A primeira conversa tem 20 minutos e é de graça. Traga 2 ou 3 tarefas do seu dia que você quer fazer mais rápido.</p></div>
+      <div class="conversa">
+        <p id="msg">Oi, Erick! Vi sua página de consultoria de IA e quero marcar o diagnóstico de 20 minutos.</p>
+        <a class="bt" id="mandar2" href="https://wa.me/5541999353739" target="_blank" rel="noopener">Marcar meu diagnóstico</a>
+        <small>WhatsApp (41) 99935-3739</small>
+      </div>
+    </div>
+    <footer class="rodape">
+      <a href="index.html">Portfólio: sites, apps e automações</a>
+      <a href="https://www.instagram.com/algoritmowski/" target="_blank" rel="noopener">Instagram @algoritmowski</a>
+      <a href="https://www.linkedin.com/in/erick-lubawski-528bab1a5/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ErickIgorLubawski" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+  </div>
+</section>
+</main>
+<button class="barra" id="barra" type="button">Ver meu resultado</button>
+
+<script>
+{
+  const ZAP = "https://wa.me/5541999353739";
+  const link = t => ZAP + "?text=" + encodeURIComponent(t);
+  document.querySelectorAll("a.zap").forEach(a => a.href = link(a.dataset.msg));
+
+  const ROT = {
+    A:{t:"Ponto A: improviso", c:"var(--verm)", f:"Essencial, para chegar ao B em 3 encontros.",
+       p:["Colocar no quadro as tarefas que se repetem","Escolher a IA certa e as regras do que não colar nela","Fazer a primeira tarefa com IA de ponta a ponta"]},
+    B:{t:"Ponto B: já produz, falta sistema", c:"var(--amar)", f:"Os encontros 4 a 6 do Completo, para fechar o caminho até o C.",
+       p:["Dar à IA o contexto fixo da sua empresa","Ligar a IA ao e-mail, à agenda e às planilhas","Ter um agente fazendo uma tarefa sozinho"]},
+    C:{t:"Ponto C: hora de escalar", c:"var(--verde)", f:"Equipe ou empresa, para levar as mesmas regras ao time.",
+       p:["Criar regras e limite de gasto iguais para todos","Registrar o que a IA faz e quanto custa","Manter o planejamento num painel vivo"]}
+  };
+  const $ = id => document.getElementById(id);
+  const quiz = $("quiz"), letra = $("letra"), conta = $("conta"), titulo = $("titulo"), regua = $("regua"), pino = $("pino"),
+        passos = $("passos"), formato = $("formato"), mandar = $("mandar"), msg = $("msg"), mandar2 = $("mandar2");
+  const base = msg.textContent, barra = $("barra"), res = $("resultado");
+  let completo = false, resultadoVisivel = false;
+  barra.onclick = () => res.scrollIntoView({block:"start"});
+  new IntersectionObserver(es => { resultadoVisivel = es[0].isIntersecting; barra.classList.toggle("ver", completo && !resultadoVisivel); }).observe(res);
+  mandar2.href = link(base);
+
+  function atualiza(){
+    const val = n => quiz.querySelector(`input[name=${n}]:checked`);
+    const resp = ["q1","q2","q3","q4","q5"].map(val);
+    const feitas = resp.filter(Boolean).length;
+    conta.textContent = feitas + " de 5 respondidas";
+    if (feitas < 5){
+      letra.textContent = "?"; letra.style.background = ""; letra.style.color = "";
+      titulo.textContent = "Responda para ver o seu ponto";
+      regua.classList.remove("ok"); passos.innerHTML = ""; formato.hidden = true;
+      mandar.setAttribute("aria-disabled","true"); mandar.removeAttribute("href"); mandar.tabIndex = -1;
+      msg.textContent = base; mandar2.href = link(base); completo = false; barra.classList.remove("ver");
+      return;
+    }
+    const soma = resp.reduce((s,e) => s + Number(e.value), 0);
+    const k = soma <= 3 ? "A" : soma <= 7 ? "B" : "C";
+    const r = ROT[k];
+    letra.textContent = k; letra.style.background = r.c; letra.style.color = k === "A" ? "#fff" : "#100e0d";
+    titulo.textContent = r.t;
+    regua.classList.add("ok"); pino.style.left = (soma / 10 * 100) + "%";
+    passos.innerHTML = r.p.map(x => `<li style="--c:${r.c}">${x}</li>`).join("");
+    formato.hidden = false;
+    formato.innerHTML = "Formato que eu indicaria: <b></b>";
+    const sozinho = Number(resp[3].value) < 2;
+    formato.querySelector("b").textContent = (k === "C" && sozinho) ? "Avulso, para ajustar o que já roda e crescer com as mesmas regras." : r.f;
+    const h = val("h");
+    const texto = `Oi, Erick! Fiz o diagnóstico da sua página e deu ponto ${k} (${soma} de 10).` +
+      (h ? ` Gasto ${h.value} por semana em tarefas repetidas.` : "") + " Quero marcar o diagnóstico de 20 minutos.";
+    mandar.removeAttribute("aria-disabled"); mandar.removeAttribute("tabindex"); mandar.href = link(texto);
+    barra.textContent = "Seu ponto: " + k + ". Ver resultado"; completo = true; barra.classList.toggle("ver", !resultadoVisivel);
+    msg.textContent = texto; mandar2.href = link(texto);
+  }
+  quiz.addEventListener("submit", e => e.preventDefault());
+  const marca = () => quiz.querySelectorAll("label").forEach(l => l.classList.toggle("marcado", l.querySelector("input").checked));
+  quiz.addEventListener("change", () => { marca(); atualiza(); });
+  addEventListener("pageshow", marca); marca();
+  addEventListener("pageshow", atualiza);
+  atualiza();
+
+  const topo = $("topo");
+  const onScroll = () => {
+    topo.classList.toggle("cheio", scrollY > 40);
+    const t = $("trilha").getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * .6 - t.top) / t.height));
+    $("cheio").style.setProperty("--p", p.toFixed(3));
+  };
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  const vigia = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("aceso")), {rootMargin:"0px 0px -35% 0px"});
+  document.querySelectorAll(".ponto").forEach(p => vigia.observe(p));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

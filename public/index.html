@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Portfólio Algoritmowski</title>
+<meta name="claude:search" content="Portfólio de um desenvolvedor que cria sites, apps e automações e dá consultoria de IA. A página é conduzida pela rolagem: o desenvolvedor de costas no computador enquanto o tempo passa em volta dele, do dia à galáxia, um cubo mágico que sai da mesa e acompanha a pessoa até o fim, um notebook que se desmonta e uma LLM vista por dentro. Termina com a mensagem de WhatsApp pronta. Site pessoal, landing page, scrollytelling em português.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Erick Lubawski, @algoritmowski. Sites, apps, automações e consultoria para a IA trabalhar na sua empresa.">
+<meta property="og:title" content="Erick Lubawski: programo com IA e te ensino a usar">
+<meta property="og:description" content="Sites, apps, automações e consultoria de IA, por hora ou por contrato.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd400' d='M16 2 29 9 16 16 3 9z'/%3E%3Cpath fill='%2312b244' d='M3 10.5 15.3 17v13L3 23z'/%3E%3Cpath fill='%23e0142c' d='M29 10.5 16.7 17v13L29 23z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#100e0d">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fontes/archivo-exp-900.woff2">
+<style>
+/* Três cores, três serviços: vermelho = sites e apps, amarelo = automação, verde = IA e harness. O cubo costura tudo. */
+@font-face{font-family:"Archivo Exp";src:url(fontes/archivo-exp-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Archivo;src:url(fontes/archivo-texto.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Dela Gothic One";src:url(fontes/dela-gothic.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Unbounded;src:url(fontes/unbounded-800.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fontes/fraunces-900.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{color-scheme:light;--carvao:#100e0d;--gelo:#e4e8ea;--claro:#f7f8f8;--tinta:#141210;--verm:#e0142c;--vinho:#8d1226;--amar:#ffd400;--verde:#22c55e;--margem:max(5vw,20px);--tit:"Archivo Exp";--k:1;--ls:-.035em}
+[data-fonte=dela]{--tit:"Dela Gothic One";--k:.98;--ls:-.025em}[data-fonte=unbounded]{--tit:Unbounded;--k:.88;--ls:-.045em}[data-fonte=fraunces]{--tit:Fraunces;--k:1.2;--ls:-.03em}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--carvao);color:var(--tinta);font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}p{text-wrap:pretty}ol,ul{list-style:none}a{color:inherit}
+h1,h2{font:900 calc(var(--k)*clamp(34px,min(12.4vw,6.7svh),54px))/.98 var(--tit),"Arial Black",sans-serif;letter-spacing:var(--ls);text-wrap:balance}
+h2{font-size:calc(var(--k)*clamp(31px,9vw,42px));line-height:1.02}
+/* letra com volume: bloco vinho atrás e sombra solta embaixo */
+.vol{text-shadow:1px 1px var(--vinho),2px 2px var(--vinho),3px 3px var(--vinho),4px 4px var(--vinho),5px 5px #6b0c1c,6px 10px 22px rgb(0 0 0/.65)}
+h2.vol{text-shadow:1px 1px var(--vinho),2px 2px var(--vinho),3px 3px #6b0c1c,4px 8px 18px rgb(0 0 0/.5)}
+h2.volc{text-shadow:1px 1px var(--verm),2px 2px var(--verm),3px 3px var(--verm)}
+@media(min-width:620px){h1{font-size:calc(var(--k)*56px)}h2{font-size:calc(var(--k)*44px)}}
+@media(min-width:900px){h1{font-size:calc(var(--k)*clamp(54px,6vw,104px))}h2{font-size:calc(var(--k)*clamp(38px,3.7vw,62px))}}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:9px;background:var(--verde);color:#04160b;font:700 17px/1.2 Archivo,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .18s;box-shadow:0 4px 0 #11793a}
+.bt:active{transform:translateY(3px);box-shadow:0 1px 0 #11793a}.bt.vazado{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+@media(hover:hover){.bt:hover{transform:translateY(-2px)}}
+:focus-visible{outline:3px solid var(--amar);outline-offset:3px}
+.cena{position:relative;height:var(--h)}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.palco>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cubo{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;visibility:hidden}
+.frente{position:relative;z-index:5}
+.dentro{width:100%;max-width:1800px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cubo" aria-hidden="true"></canvas>
+
+<style>
+.topo{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:28px;padding:12px var(--margem);color:#fff;pointer-events:none}
+.topo>*{pointer-events:auto}.topo.no-claro{color:var(--tinta)}.topo.vidro{background:rgb(16 14 13/.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.topo.vidro.no-claro{background:rgb(233 237 239/.78)}.topo.cheio{background:var(--carvao)}.topo.cheio.no-claro{background:var(--claro)}
+.topo .marca{font:800 20px/1 Archivo,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.topo nav{display:none;gap:26px}.topo nav a{text-decoration:none;font:500 16px/1 Archivo,sans-serif;padding:14px 0}.topo nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.topo .bt{min-height:44px;padding:0 17px;font-size:16px;box-shadow:none}
+@media(min-width:820px){.topo nav{display:flex}}
+</style>
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio">algoritmowski</a>
+  <nav aria-label="Seções"><a href="consultoria.html">Consultoria</a><a href="#site">Sites</a><a href="#ia">IA na empresa</a><a href="#trilha">Aprender</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a></nav>
+  <a class="bt" data-zap="Oi, Erick! Vi seu portfólio e quero conversar." href="https://wa.me/5541999353739">WhatsApp</a>
+</header>
+
+<main>
+<!-- CENA 1: o Erick de costas no computador, desenhado em código; a rolagem faz o tempo passar -->
+<style>
+#inicio{--h:340vh;color:#fff}
+#inicio .veu{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgb(16 14 13/.96) 0,rgb(16 14 13/.9) 24%,rgb(16 14 13/.66) 44%,transparent 66%),linear-gradient(to bottom,rgb(16 14 13/.75),transparent 15%)}
+.fala{position:absolute;left:var(--margem);right:var(--margem);bottom:max(30px,4.5svh);opacity:0}
+.fala p{max-width:32em;margin-top:14px;font-weight:500;text-shadow:0 1px 2px rgb(0 0 0/.8),0 4px 18px rgb(0 0 0/.7)}
+.fala.alto{bottom:auto;top:92px}
+#abre{opacity:1}#abre h1 span{display:block}
+#abre .eu{font:600 calc(var(--k)*21px)/1.2 Archivo,sans-serif;margin-top:20px}#abre .eu b{font-family:var(--tit);font-weight:900;letter-spacing:-.02em;color:var(--amar);text-shadow:1px 1px #6b5200,2px 2px #6b5200,3px 3px #4a3900,4px 7px 16px rgb(0 0 0/.7)}#abre .eu+p{margin-top:5px}
+#abre .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}#abre .bt{padding:0 17px;font-size:16.5px}
+#abre .role{display:flex;gap:10px;align-items:center;margin-top:18px;font-weight:700}
+#abre .role svg{animation:cai 1.7s ease-in-out infinite}@keyframes cai{50%{transform:translateY(6px)}}
+@media(max-width:379px){#abre .bt{padding:0 13px;font-size:15.5px}#abre .acoes{gap:8px}}
+@media(min-width:900px){
+ #inicio .veu{background:linear-gradient(to bottom,rgb(16 14 13/.6),transparent 14%)}
+ .fala{right:auto;width:min(45vw,760px);bottom:auto;top:52%;translate:0 -50%}.fala.alto{top:112px;translate:0 0}
+ .fala p{font-size:20px;margin-top:20px}#abre .eu{font-size:calc(var(--k)*31px);margin-top:28px}#abre .acoes{margin-top:26px}#abre .role{margin-top:30px}
+}
+/* seletor de fontes: só nesta prévia, sai na versão final */
+.previa{position:absolute;z-index:6;top:66px;left:var(--margem);display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;background:rgb(16 14 13/.8);border-radius:10px;padding:5px 5px 5px 12px}
+.previa button{min-width:46px;min-height:44px;border:0;border-radius:7px;background:none;color:#fff;font-size:20px;line-height:1;cursor:pointer}.previa button[aria-pressed=true]{background:#fff;color:#141210}
+@media(min-width:900px){.previa{left:auto;right:var(--margem);top:76px}}
+</style>
+<section class="cena" id="inicio" data-tom="escuro">
+  <div class="palco">
+    <canvas id="filme" aria-hidden="true"></canvas>
+    <div class="veu"></div>
+    <div class="fala" id="abre">
+      <h1 class="vol"><span>Programo com IA.</span> <span>E te ensino a usar.</span></h1>
+      <p class="eu">Sou o <b>Erick Lubawski</b></p>
+      <p>Faço sites, apps e automações, e dou consultoria para a IA trabalhar na sua empresa.</p>
+      <div class="acoes">
+        <a class="bt" data-zap="Oi, Erick! Vi seu portfólio e quero conversar." href="https://wa.me/5541999353739">Chamar no WhatsApp</a>
+        <a class="bt vazado" href="https://www.instagram.com/algoritmowski/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <p class="role"><svg width="18" height="26" viewBox="0 0 18 26" fill="none" stroke="#ffd400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v21M2 16l7 7 7-7"/></svg>Role que eu começo</p>
+    </div>
+    <div class="fala" data-de=".10" data-ate=".29"><h2 class="vol">O mundo não para.</h2><p>Dia, noite, chuva, notícia. Tudo muda rápido, e a tecnologia muda mais rápido ainda.</p></div>
+    <div class="fala" data-de=".37" data-ate=".53"><h2 class="vol">E eu sigo no código.</h2><p>Tempestade lá fora, gente na rua, e a próxima ideia saindo da tela.</p></div>
+    <div class="fala" data-de=".59" data-ate=".755"><h2 class="vol">Do meu computador para o seu negócio.</h2><p>Um site, um app, uma automação ou um agente de IA. Do tamanho do seu problema, não maior.</p></div>
+    <div class="fala alto" data-de=".85" data-ate="1.2"><h2 class="vol">Fica de olho no cubo.</h2><p>Ele está embaralhado. Até o fim da página, cada peça vai para o lugar.</p></div>
+  </div>
+</section>
+
+<!-- CENA 2: notebook -->
+<style>
+#site{--h:370vh}
+#site .palco{background:radial-gradient(90% 70% at 66% 38%,#fff,transparent 70%),linear-gradient(#e9edef,#cdd4d8)}
+.cabeca{position:absolute;left:var(--margem);right:calc(var(--margem) + 62px);top:74px;z-index:2}
+.rotulo{position:absolute;left:0;top:0;z-index:3;opacity:0;visibility:hidden;border:0;background:none;color:var(--tinta);font:700 17px/1.1 Archivo,sans-serif;min-height:44px;padding:0 4px;white-space:nowrap;cursor:pointer;text-align:left}
+.rotulo.agora{color:var(--verm);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+#riscos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}#riscos path{fill:none;stroke:#141210;stroke-width:1.5}#riscos circle{fill:var(--verm)}
+.legenda{position:absolute;left:var(--margem);right:var(--margem);bottom:18px;z-index:3;height:156px}
+.legenda li{position:absolute;inset:0;opacity:0;transition:opacity .28s;pointer-events:none}.legenda li.agora{opacity:1;pointer-events:auto}
+.legenda h3{font:800 22px/1.2 Archivo,sans-serif;letter-spacing:-.015em;margin-bottom:7px}.legenda .bt{margin-top:14px}
+.legenda small{display:block;font-size:14.5px;margin-top:8px;opacity:.72}
+@media(min-width:900px){
+ .cabeca{top:17svh;right:auto;width:40vw}.legenda{right:auto;width:min(36vw,500px);bottom:13svh;height:220px}
+ .legenda h3{font-size:29px}.legenda p{font-size:19px}.rotulo{font-size:19px}
+}
+</style>
+<section class="cena" id="site" data-tom="claro">
+  <div class="palco">
+    <canvas id="notebook" aria-hidden="true"></canvas>
+    <svg id="riscos" aria-hidden="true"></svg>
+    <div class="cabeca"><h2 class="volc">Seu site, por dentro</h2></div>
+    <button class="rotulo" data-ir=".41">Vitrine</button><button class="rotulo" data-ir=".52">Atendimento</button><button class="rotulo" data-ir=".615">IA</button><button class="rotulo" data-ir=".715">Automação</button><button class="rotulo" data-ir=".81">Dados</button>
+    <ol class="legenda" id="pecas">
+      <li class="agora"><h3>Por fora é uma tela. O trabalho está embaixo.</h3><p>Um site bom recebe, responde e organiza enquanto você faz outra coisa.</p></li>
+      <li><h3>A tela é a vitrine.</h3><p>A pessoa entende em segundos o que você faz e qual é o próximo passo.</p></li>
+      <li><h3>O teclado é o atendimento.</h3><p>Pedido, dúvida e agendamento entram por um lugar só, sem se perder no meio das mensagens.</p></li>
+      <li><h3>O chip é a IA.</h3><p>Responde a dúvida das 23h e chama você quando precisa de gente.</p></li>
+      <li><h3>A placa é a automação.</h3><p>O pedido cai sozinho no WhatsApp, na planilha ou no sistema. Ninguém copia e cola.</p></li>
+      <li><h3>A bateria são os dados.</h3><p>Clientes, pedidos e conversas guardados juntos. É deles que o resto tira energia.</p></li>
+      <li><h3>Montado, parece simples.</h3><p>Esta página que você está rolando é um exemplo do que eu faço.</p><a class="bt" data-zap="Oi, Erick! Vi seu portfólio e quero montar um site." href="https://wa.me/5541999353739">Quero montar o meu</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CENA 3: LLM por dentro e harness -->
+<style>
+#ia{--h:370vh;color:#fff}
+#ia .palco{background:radial-gradient(60% 55% at 68% 48%,#1f2a2c,transparent 72%),var(--carvao)}
+#ia h2 span{display:block}@media(max-width:619px){#ia h2{font-size:calc(var(--k)*clamp(27px,8vw,38px))}}
+#ia .rotulo{color:var(--amar);cursor:default}@media(max-width:619px){#ia .rotulo{font-size:15px}}
+#ia .legenda p{color:#d6dbdc}
+</style>
+<section class="cena" id="ia" data-tom="escuro">
+  <div class="palco">
+    <canvas id="llm" aria-hidden="true"></canvas>
+    <div class="cabeca"><h2 class="vol"><span>IA solta chuta.</span> <span>Com harness, trabalha.</span></h2></div>
+    <span class="rotulo">Regras</span><span class="rotulo">Ferramentas</span><span class="rotulo">Limites</span><span class="rotulo">Registro</span>
+    <ol class="legenda" id="passosia">
+      <li class="agora"><h3>Por fora, parece mágica.</h3><p>Você pergunta, ela responde. Vamos abrir a caixa.</p></li>
+      <li><h3>Ela corta a sua frase em pedaços.</h3><p>É assim que a máquina lê: pedacinho por pedacinho.</p><small>Nome técnico: tokens. Aqui, um exemplo simplificado.</small></li>
+      <li><h3>Compara cada pedaço com todos os outros.</h3><p>Camada por camada, até entender que “abrem” e “amanhã” andam juntos.</p><small>Nome técnico: atenção.</small></li>
+      <li><h3>E escolhe a próxima palavra mais provável.</h3><p>Por isso ela escreve bem. E por isso, às vezes, erra com toda a certeza.</p></li>
+      <li><h3>O harness é o que falta em volta.</h3><p>As regras do seu negócio, as ferramentas ligadas, o limite de gasto e o registro de tudo. É isso que eu monto.</p></li>
+      <li><h3>A IA faz. Você confere.</h3><p>Mais produtividade na empresa, sem perder o controle.</p><a class="bt" href="#contato" data-quer="harness">Quero isso na minha empresa</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Trilha de IA -->
+<style>
+#trilha{color:#fff;background:var(--carvao);padding:clamp(56px,8vw,120px) var(--margem) clamp(72px,9vw,130px)}
+.niveis{margin-top:clamp(28px,4vw,52px)}
+.niveis li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid #3b3633}
+.niveis b{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:800 23px/1 Archivo,sans-serif;color:#100e0d;background:var(--c);box-shadow:inset 0 -5px 0 rgb(0 0 0/.18)}
+.niveis h3{font:800 21px/1.25 Archivo,sans-serif;letter-spacing:-.01em}.niveis p{color:#d3cecb;margin-top:3px;max-width:34em}
+#pouso1{display:none}@media(max-width:899px){#trilha .frente{z-index:auto;position:static}#trilha h2,#trilha .intro,.niveis li>div{position:relative;z-index:5}}#trilha .intro{margin-top:14px;font-size:18px;color:#d3cecb;max-width:30em}
+@media(min-width:900px){.duas{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}#pouso1{display:block;position:sticky;top:26vh;height:48vh;margin:0}.duas>div{grid-row:1}.niveis li{padding:26px 0}.niveis h3{font-size:24px}.niveis p{font-size:18px}}
+</style>
+<section id="trilha" data-tom="escuro">
+  <div class="dentro duas">
+    <div class="frente"><h2 class="vol">Aprenda comigo em 4 níveis</h2>
+      <p class="intro">Encontros online, um a um, em cima das suas tarefas de verdade.</p>
+      <ol class="niveis">
+        <li style="--c:#ff4a55"><b>1</b><div><h3>Fundamentos</h3><p>Qual IA usar para quê, como pedir direito, o que nunca colar nela e como conferir a resposta.</p></div></li>
+        <li style="--c:#ff9d2e"><b>2</b><div><h3>Produtividade no dia a dia</h3><p>E-mail, planilha, proposta, conteúdo. As 2 ou 3 tarefas que mais tomam o seu tempo, de ponta a ponta.</p></div></li>
+        <li style="--c:#ffd400"><b>3</b><div><h3>Fluxos e agentes</h3><p>A IA ligada ao seu e-mail, agenda e arquivos, com tarefa que roda sozinha no horário certo.</p></div></li>
+        <li style="--c:#35d96f"><b>4</b><div><h3>Seu próprio harness</h3><p>O seu ambiente de IA, com as suas regras, as suas ferramentas e a conta sob controle.</p></div></li>
+      </ol>
+    </div>
+    <div id="pouso1" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- Trajetória: o cubo desce pela linha -->
+<style>
+#trajetoria{background:var(--claro);padding:clamp(76px,9vw,130px) var(--margem) clamp(70px,9vw,140px)}
+.tempo{margin-top:clamp(36px,5vw,70px)}
+#ano{display:none}
+#marcos{position:relative;padding-left:66px}
+#trilho{position:absolute;left:21px;top:0;bottom:0;width:5px;border-radius:3px;background:#d5dbdd;overflow:hidden}
+#cheio{position:absolute;inset:0;transform-origin:top;transform:scaleY(0);background:linear-gradient(var(--verm),var(--amar) 50%,var(--verde))}
+#marcos>li{position:relative;padding-bottom:clamp(52px,8vh,92px);opacity:.42;transform:translateX(18px);transition:opacity .45s,transform .45s}
+#marcos>li:last-child{padding-bottom:0}#marcos>li.aceso{opacity:1;transform:none}
+#marcos>li::before{content:"";position:absolute;left:-53px;top:4px;width:19px;height:19px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 4px #bcc5c8;transition:box-shadow .3s}#marcos>li.aceso::before{box-shadow:inset 0 0 0 10px var(--tinta)}
+#marcos>li:not(.aceso)::before{transform:translateX(-18px)}
+#marcos time{font:800 17px/1.3 Archivo,sans-serif;color:var(--verm)}
+#marcos h3{font:800 25px/1.15 Archivo,sans-serif;letter-spacing:-.02em;margin-top:2px}
+#marcos p{margin-top:7px;max-width:37em}
+.caso{margin-top:20px;padding:18px 20px;background:#fff;border-radius:14px;box-shadow:0 1px 0 #d5dbdd,0 14px 30px -18px rgb(20 18 16/.35);max-width:600px}
+.caso h4{margin:0;font:800 18px/1.3 Archivo,sans-serif}.caso .antes{color:#59605f}
+.caso .antes span{background:linear-gradient(var(--verm),var(--verm)) 0 56%/calc(var(--risco,1)*100%) 3px no-repeat}
+@media(min-width:900px){
+ .tempo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px}
+ #ano{display:flex;position:sticky;top:calc(50vh - .55em);align-self:start;font:900 calc(var(--k)*clamp(88px,9.8vw,190px))/1 var(--tit);height:1.1em;font-variant-numeric:tabular-nums}
+ #ano span{display:block;height:1.1em;overflow:hidden;padding-right:.05em;margin-right:-.08em}#ano i{display:block;font-style:normal;transition:transform .5s cubic-bezier(.3,1.25,.5,1)}#ano u{display:block;height:1.1em;line-height:1.1;text-decoration:none}
+ #marcos{padding-left:104px}#trilho{left:36px}#marcos>li::before{left:-75px;top:6px}#marcos h3{font-size:31px}#marcos p{font-size:18px}
+}
+</style>
+<section id="trajetoria" data-tom="claro">
+  <div class="dentro">
+    <h2 class="volc frente">O que já coloquei para rodar</h2>
+    <div class="tempo">
+      <div id="ano" aria-hidden="true"></div>
+      <ol id="marcos"><div id="trilho"><div id="cheio"></div></div>
+        <li data-ano="2019"><time>2019 a 2021</time><h3>Gestão da Tecnologia da Informação</h3><p>Faculdade na FAEC, em Colombo, Paraná.</p></li>
+        <li data-ano="2020"><time>2020 a 2022</time><h3>Programação, na prática</h3><p>Java, JavaScript, Node.js, C#, TypeScript, SQL e MongoDB, pela Alura.</p></li>
+        <li data-ano="2021"><time>Desde agosto de 2021</time><h3>GeraPartner, analista de sistemas</h3><p>Automação de compras, financeiro, logística e faturamento, com SAP Business One, n8n e SQL.</p>
+          <div class="caso"><h4>Compras sem digitar duas vezes</h4><p class="antes"><span>Pedido digitado à mão em cada plataforma</span></p><p>O pedido aprovado entra sozinho no sistema. Não foi preciso contratar mais uma pessoa só para cuidar das aprovações.</p></div>
+          <div class="caso"><h4>Pedidos liberados sozinhos</h4><p class="antes"><span>Alguém conferindo pedido por pedido</span></p><p>Tem tudo em estoque? O fluxo libera na hora. A economia equivale a meio período de trabalho de uma pessoa.</p></div></li>
+        <li data-ano="2025"><time>Janeiro a julho de 2025</time><h3>MDengenharia, desenvolvedor principal</h3><p>Projeto freelance, entregue por completo.</p>
+          <div class="caso"><h4>Controle de acesso de prédios</h4><p class="antes"><span>Ninguém sabia onde estava cada aparelho nem quem tinha acesso</span></p><p>Um painel mostra endereço de rede, prédio e pessoas cadastradas em cada um. Fiz o banco, a API e as telas.</p></div></li>
+        <li data-ano="2025"><time>2025</time><h3>Certificação em SAP Business One</h3><p>Pela Ramo.</p></li>
+        <li data-ano="2026"><time>Agora</time><h3>UmFlow, meu próprio produto</h3><p>Um app de treino para personal trainers, em produção. O aluno treina do jeito do personal dele.</p>
+          <div class="caso"><h4>Agentes de IA que eu uso todo dia</h4><p>Um organiza os meus gastos, outro cuida das ideias e dos números do Instagram, outro planeja a divulgação. Testo em mim antes de levar para você.</p></div>
+          <div class="caso"><h4>IA dentro da empresa</h4><p>Na GeraPartner, estou implantando agentes e um centro de excelência em IA para as áreas.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<style>
+#contato{color:#fff;background:radial-gradient(70% 46% at 70% 34%,#2b2725,transparent 72%),var(--carvao);padding:clamp(84px,9vw,140px) var(--margem) 34px}
+#contato{min-height:100vh;min-height:100svh;display:flex;align-items:center}
+#contato .intro{margin-top:14px;font:500 19px/1.5 Archivo,sans-serif;max-width:30em}
+#pouso2{height:300px;margin:10px 0 6px}
+.faces{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;font-weight:700}.faces span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--c);margin-right:8px;vertical-align:-1px}
+fieldset{border:0;margin:28px 0 0;padding:0}legend{padding:0;font:800 20px/1.3 Archivo,sans-serif;margin-bottom:12px}
+.opcoes{display:grid;gap:10px}
+.opcoes label{position:relative;display:block;padding:14px 16px 14px 48px;border-radius:12px;background:#25211f;cursor:pointer;line-height:1.35;transition:background .2s,color .2s}
+.opcoes input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;font-size:16px}
+.opcoes label::before{content:"";position:absolute;left:16px;top:17px;width:18px;height:18px;border-radius:5px;background:var(--c,#57504c)}
+.opcoes label:has(:checked){background:#fff;color:var(--tinta)}.opcoes label:has(:focus-visible){outline:3px solid var(--amar);outline-offset:3px}
+.opcoes b{font-weight:800;font-size:18px}.opcoes span{display:block;font-size:15.5px;opacity:.86}
+.conversa{background:#25211f;border-radius:18px;padding:20px;margin-top:28px}
+.conversa p{background:#d9fdd3;color:#111b21;border-radius:14px 14px 3px 14px;padding:13px 16px;margin-left:auto;width:fit-content;max-width:36em}
+.conversa .bt{width:100%;margin-top:16px;min-height:60px;font-size:19px}
+.conversa small{display:block;text-align:center;margin-top:14px;font-size:15.5px}
+.rodape{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:clamp(50px,6vw,90px);padding-top:16px;border-top:1px solid #4a4340}
+.rodape a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;overflow-wrap:anywhere}
+@media(min-width:620px){.opcoes{grid-template-columns:1fr 1fr}.opcoes.formas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.fecho{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 64px;align-items:start}.fecho .lado{grid-column:2;grid-row:1/3;position:sticky;top:15vh}#pouso2{height:min(48vh,460px);margin:0}.faces{margin-top:4px}}
+</style>
+<section id="contato" data-tom="escuro">
+  <div class="dentro">
+    <div class="fecho">
+      <div class="frente"><h2 class="vol">Fechou. Bora montar o seu?</h2><p class="intro">A primeira conversa tem 20 minutos e é de graça.</p></div>
+      <div class="lado">
+        <div id="pouso2" aria-hidden="true"></div>
+        <p class="faces frente"><span style="--c:var(--verm)">Sites e apps</span><span style="--c:var(--amar)">Automação</span><span style="--c:#12b244">IA e harness</span></p>
+      </div>
+      <div class="frente">
+        <form id="pedido">
+          <fieldset><legend>O que você quer resolver?</legend><div class="opcoes">
+            <label style="--c:var(--verm)"><input type="radio" name="quer" id="q-site" value="site"><b>Um site ou app</b><span>Para vender, atender ou organizar.</span></label>
+            <label style="--c:var(--amar)"><input type="radio" name="quer" id="q-auto" value="auto"><b>Uma tarefa repetida</b><span>Automação no lugar do copia e cola.</span></label>
+            <label style="--c:#12b244"><input type="radio" name="quer" id="q-ia" value="ia"><b>Consultoria de IA</b><span>Você e a IA produzindo mais, no dia a dia.</span></label>
+            <label style="--c:conic-gradient(var(--verm) 33%,var(--amar) 0 66%,#12b244 0)"><input type="radio" name="quer" id="q-harness" value="harness" checked><b>Harness na empresa</b><span>IA com regras, ferramentas e controle para o time.</span></label>
+          </div></fieldset>
+          <fieldset><legend>Como prefere trabalhar comigo?</legend><div class="opcoes formas">
+            <label><input type="radio" name="forma" id="f-hora" value="hora"><b>Por hora</b><span>Um problema específico, resolvido junto numa chamada.</span></label>
+            <label><input type="radio" name="forma" id="f-contrato" value="contrato"><b>Por contrato</b><span>Um projeto ou a trilha completa, com escopo e prazo.</span></label>
+            <label><input type="radio" name="forma" id="f-sei" value="sei" checked><b>Ainda não sei</b><span>Você conta o que precisa e eu digo o que faz sentido.</span></label>
+          </div></fieldset>
+        </form>
+        <div class="conversa">
+          <p id="msg" aria-live="polite">Oi, Erick! Vi seu portfólio e quero um harness de IA na minha empresa. Podemos conversar 20 minutos?</p>
+          <a class="bt" id="mandar" href="https://wa.me/5541999353739" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+          <small>(41) 99935-3739</small>
+        </div>
+      </div>
+    </div>
+    <footer class="rodape frente">
+      <a href="consultoria.html">Consultoria de IA</a>
+      <a href="https://www.instagram.com/algoritmowski/" target="_blank" rel="noopener">Instagram @algoritmowski</a>
+      <a href="https://www.linkedin.com/in/erick-lubawski-528bab1a5/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ErickIgorLubawski" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:ericklubawski97@gmail.com">ericklubawski97@gmail.com</a>
+    </footer>
+  </div>
+</section>
+</main>
+
+<!-- Quem pediu menos movimento, ou está sem 3D, vê tudo parado e por extenso -->
+<style>
+.calmo .topo{position:absolute}.calmo .cena{height:auto}.calmo .palco{position:relative;height:auto;min-height:100svh;padding:90px var(--margem) 40px}
+.calmo .cabeca,.calmo .legenda{position:relative;inset:auto;width:auto;height:auto}
+.calmo .palco>canvas{position:relative;height:60svh}.calmo #inicio .palco{padding:0}.calmo #inicio .palco>canvas{position:absolute;height:100%}
+.calmo .legenda li{position:static;opacity:1;pointer-events:auto;margin-top:22px}
+.calmo #inicio .fala:not(#abre),.calmo .rotulo,.calmo #riscos,.calmo .role,.calmo #cubo,.calmo #pouso1,.calmo #pouso2,.calmo #ano{display:none}
+.calmo .faces{margin-top:22px}
+.calmo #marcos>li,.calmo #marcos>li::before{opacity:1;transform:none!important}.calmo #cheio{transform:none}
+</style>
+
+<script src="js/palco3d.js"></script>
+<script src="js/cena.js"></script>
+<script src="js/filme.js"></script>
+<script src="js/pagina.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>e.checked,was={};document.querySelectorAll("#pedido input").forEach(e=>was[e.id]=v(e));addEventListener("change",e=>{if(e.target.id in was)h?.snapshot(()=>({_:Object.keys(was).filter(i=>v($(i)))}))},true);h?.ready(d=>d._?.forEach(i=>{const e=$(i);if(e&&!e.checked)e.click()}))</script>
+</body>
+</html>
